@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bacillus Protocol</title>
+  <meta name="description" content="Bacillus Protocol: jogo 2D de sobrevivência e ciência inspirado no livro Eu Sou a Lenda, de Richard Matheson.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo-conteudo">
+      <p class="selo">Protótipo v3.5 · Godot 4.7</p>
+      <h1>Bacillus Protocol</h1>
+      <p class="subtitulo">De dia, colete e pesquise. De noite, defenda a casa. Troque a superstição pela ciência.</p>
+      <div class="botoes">
+        <a class="botao principal" href="jogar/index.html">▶ Jogar no navegador</a>
+        <a class="botao" href="#como-jogar">⬇ Como baixar e jogar</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu">
+    <a href="#como-jogar">Como jogar</a>
+    <a href="#controles">Controles</a>
+    <a href="#dia-noite">Dia e noite</a>
+    <a href="#menu-acoes">Menu e ações</a>
+    <a href="#coleta">Coleta</a>
+    <a href="#fortificacao">Fortificação</a>
+    <a href="#minijogo">Minijogo</a>
+    <a href="#laboratorio">Laboratório</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#fases">Fases</a>
+  </nav>
+
+  <section class="historia">
+    <p>
+      Uma bactéria, o <em>Bacillus vampiris</em>, acabou com o mundo. Os contaminados viraram criaturas da noite,
+      com fraquezas que parecem de lenda: o sol, o alho e a estaca. Você é <strong>Robert Neville</strong>, o último
+      homem saudável de Los Angeles. Inspirado no livro <em>Eu Sou a Lenda</em> (Richard Matheson, 1954).
+    </p>
+  </section>
+
+  <main class="layout">
+
+    <!-- ===================== COLUNA ESQUERDA: GIFs ===================== -->
+    <aside class="galeria">
+
+      <h2 class="titulo-galeria">Tela inicial</h2>
+      <figure class="cartao">
+        <img src="img/tela_inicial.gif" alt="Tela inicial do Bacillus Protocol" loading="lazy">
+        <figcaption>Tela inicial: Iniciar, Detalhes de Controle e Sair.</figcaption>
+      </figure>
+      <figure class="cartao">
+        <img src="img/selecao.gif" alt="Seleção de fases em cartas" loading="lazy">
+        <figcaption>Seleção de fases em cartas.</figcaption>
+      </figure>
+
+      <h2 class="titulo-galeria">Fases</h2>
+      <figure class="cartao">
+        <img src="img/fase_t1.gif" alt="Tutorial 1" loading="lazy">
+        <figcaption>Tutorial 1 — A Rotina da Casa.</figcaption>
+      </figure>
+      <figure class="cartao">
+        <img src="img/fase_t2.gif" alt="Tutorial 2" loading="lazy">
+        <figcaption>Tutorial 2 — O Chamado à Razão.</figcaption>
+      </figure>
+      <figure class="cartao">
+        <img src="img/fase_f1.gif" alt="Fase 1 de dia" loading="lazy">
+        <figcaption>Fase 1 — Rua Cimarron, de dia: hora de preparar a casa.</figcaption>
+      </figure>
+      <figure class="cartao">
+        <img src="img/fase_f1_noite.gif" alt="Fase 1 à noite" loading="lazy">
+        <figcaption>Fase 1 à noite: os infectados acordam e cercam a casa.</figcaption>
+      </figure>
+      <figure class="cartao">
+        <img src="img/fase_f2.gif" alt="Fase 2 biblioteca" loading="lazy">
+        <figcaption>Fase 2 — Biblioteca Pública de Los Angeles.</figcaption>
+      </figure>
+      <figure class="cartao">
+        <img src="img/fase_f3.gif" alt="Fase 3" loading="lazy">
+        <figcaption>Fase 3 — Os Dias de Ruth: um mapa maior para explorar.</figcaption>
+      </figure>
+      <figure class="cartao">
+        <img src="img/fase_f4.gif" alt="Fase Final" loading="lazy">
+        <figcaption>Fase Final — A Última Noite: eles não temem mais o alho.</figcaption>
+      </figure>
+
+      <h2 class="titulo-galeria">Robert Neville</h2>
+      <figure class="cartao">
+        <img src="img/robert_andando.gif" alt="Robert andando, correndo e agachado" loading="lazy">
+        <figcaption>Andando, correndo (Shift) e agachado (Ctrl).</figcaption>
+      </figure>
+      <figure class="cartao">
+        <img src="img/robert_atacando.gif" alt="Robert atacando" loading="lazy">
+        <figcaption>Atacando: soco atordoa o infectado vivo; a estaca transforma o morto-vivo em pó.</figcaption>
+      </figure>
+      <figure class="cartao">
+        <img src="img/robert_armadilha.gif" alt="Robert montando a armadilha" loading="lazy">
+        <figcaption>Montando a armadilha com o minijogo da barra.</figcaption>
+      </figure>
+
+      <h2 class="titulo-galeria">Inimigos</h2>
+      <figure class="cartao">
+        <img src="img/inimigos.gif" alt="Infectados atacando a casa à noite" loading="lazy">
+        <figcaption>À noite, infectados vivos e mortos-vivos atacam a casa.</figcaption>
+      </figure>
+      <figure class="cartao">
+        <img src="img/inimigos_dormindo.gif" alt="Infectados dormindo de dia" loading="lazy">
+        <figcaption>De dia eles dormem (Zz): ande agachado para não acordá-los.</figcaption>
+      </figure>
+
+      <h2 class="titulo-galeria">Ruth</h2>
+      <figure class="cartao">
+        <img src="img/ruth.gif" alt="Ruth seguindo Robert no parque" loading="lazy">
+        <figcaption>Ruth aparece de dia no parque. Convença-a a seguir você até a casa.</figcaption>
+      </figure>
+
+      <h2 class="titulo-galeria">Laboratório</h2>
+      <figure class="cartao">
+        <img src="img/microscopio.gif" alt="Microscópio identificando o Bacillus vampiris" loading="lazy">
+        <figcaption>Microscópio: prepare a lâmina, ajuste as peças e identifique o bacilo.</figcaption>
+      </figure>
+    </aside>
+
+    <!-- ===================== COLUNA DIREITA: informações ===================== -->
+    <div class="informacoes">
+
+      <section id="como-jogar" class="bloco destaque">
+        <h2>Como baixar e jogar</h2>
+        <h3>Jogar no navegador (mais fácil)</h3>
+        <ol>
+          <li>Clique em <a href="jogar/index.html"><strong>Jogar no navegador</strong></a> no topo da página.</li>
+          <li>Espere a barra de carregamento terminar e clique na tela do jogo.</li>
+          <li>Use teclado e mouse. Funciona melhor no Chrome, Edge ou Firefox, no computador.</li>
+        </ol>
+        <h3>Baixar para o PC (Windows)</h3>
+        <ol>
+          <li>Abra a aba <strong>Releases</strong> do repositório no GitHub (à direita, na página do código).</li>
+          <li>Baixe o arquivo <code>BacillusProtocol_Windows.zip</code> da versão mais nova.</li>
+          <li>Extraia o .zip numa pasta e dê dois cliques em <code>BacillusProtocol.exe</code>.</li>
+          <li>Se o Windows mostrar “O Windows protegeu o computador”, clique em <em>Mais informações</em> e depois em <em>Executar assim mesmo</em>.</li>
+        </ol>
+        <p class="nota">O progresso fica salvo automaticamente: no navegador, ele fica guardado no próprio navegador; no PC, na pasta de dados do usuário.</p>
+      </section>
+
+      <section id="controles" class="bloco">
+        <h2>Controles</h2>
+        <table>
+          <thead><tr><th>Ação</th><th>Teclado / mouse</th></tr></thead>
+          <tbody>
+            <tr><td>Andar (W e S = fundo e frente)</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ou setas</td></tr>
+            <tr><td>Correr</td><td><kbd>Shift</kbd> (segurar)</td></tr>
+            <tr><td>Agachar (alternar)</td><td><kbd>C</kbd></td></tr>
+            <tr><td>Agachar só enquanto segura</td><td><kbd>Ctrl</kbd></td></tr>
+            <tr><td>Interagir (ação rápida)</td><td><kbd>E</kbd></td></tr>
+            <tr><td>Menu de ações</td><td>Clique esquerdo no objeto</td></tr>
+            <tr><td>Diário Científico</td><td><kbd>J</kbd> ou <kbd>Tab</kbd></td></tr>
+            <tr><td>Mochila (inventário e habilidades)</td><td><kbd>I</kbd> ou <kbd>B</kbd></td></tr>
+            <tr><td>Pausar</td><td><kbd>P</kbd> ou <kbd>Esc</kbd></td></tr>
+            <tr><td>Acertar a zona verde do minijogo</td><td><kbd>Espaço</kbd> ou <kbd>E</kbd></td></tr>
+            <tr><td>Foco fino do microscópio</td><td>Roda do mouse</td></tr>
+          </tbody>
+        </table>
+        <p class="nota">Cada jeito de andar troca velocidade por barulho: andando (55 px/s), correndo (95 px/s, gasta stamina e faz muito barulho) e agachado (25 px/s, quase silencioso).</p>
+      </section>
+
+      <section id="dia-noite" class="bloco">
+        <h2>Ciclo dia e noite</h2>
+        <p>O relógio manda no jogo. Ele fica no topo da tela e anda como um cronômetro: <strong>1 minuto do jogo a cada 1 segundo real</strong>.</p>
+        <ul>
+          <li><strong>Dia:</strong> os infectados dormem. É a hora de sair, coletar recursos e preparar a casa.</li>
+          <li><strong>18:00:</strong> começa a noite. Os infectados acordam e atacam as entradas da casa.</li>
+          <li><strong>06:00:</strong> amanhece. O sol força os infectados ao coma e a fase termina.</li>
+          <li>À noite a <strong>sanidade</strong> (barra roxa) cai. A vitrola e a bebida ajudam, mas 3 doses seguidas deixam Neville tonto.</li>
+        </ul>
+      </section>
+
+      <section id="menu-acoes" class="bloco">
+        <h2>Menu e ações</h2>
+        <p>Chegue perto de um objeto até aparecer o balão <kbd>E</kbd>, o contorno amarelo e o círculo no chão.</p>
+        <ul>
+          <li><kbd>E</kbd> faz a ação principal (pegar madeira, abrir a porta, consertar o gerador).</li>
+          <li><strong>Clique esquerdo</strong> abre o menu completo com as quatro ações: <strong>Atacar</strong>, <strong>Investigar</strong>, <strong>Capturar</strong> e <strong>Consertar</strong>, mais as ações extras do objeto (tocar vitrola, beber, dormir, fazer estacas, vasculhar carro, estudar tomos).</li>
+          <li>Ações que não servem agora ficam apagadas. Algumas levam tempo: fique parado até a barrinha encher.</li>
+          <li>Se o objeto estiver longe, o jogo avisa: “Chegue até o CÍRCULO AMARELO”.</li>
+        </ul>
+      </section>
+
+      <section id="coleta" class="bloco">
+        <h2>Coleta de recursos</h2>
+        <ul>
+          <li><strong>Pilha de madeira:</strong> <kbd>E</kbd> para pegar 1 madeira.</li>
+          <li><strong>Estufa de alho:</strong> <kbd>E</kbd> para colher alho.</li>
+          <li><strong>Carros abandonados:</strong> vasculhe para achar madeira.</li>
+          <li><strong>Bancada:</strong> transforma 1 madeira em 2 estacas.</li>
+          <li><strong>Sangue:</strong> capturar um infectado vivo com a seringa dá <em>sangue puro</em>; eliminar um morto-vivo com a estaca dá <em>sangue decomposto</em>.</li>
+        </ul>
+        <p class="nota">Quando uma fonte esvazia, aparece um cronômetro e ela enche de novo em 15 segundos.</p>
+      </section>
+
+      <section id="fortificacao" class="bloco">
+        <h2>Fortificação da base</h2>
+        <ol>
+          <li>Pegue madeira e vá até uma janela.</li>
+          <li>Clique nela e escolha <strong>Vedar com tábuas</strong> (gasta 1 madeira).</li>
+          <li>A ordem é sempre: <strong>primeiro as tábuas, depois o alho</strong>. Pendure alho em cada janela e na porta.</li>
+          <li>Feche a porta com <kbd>E</kbd>: ela ganha cadeado e a placa FECHADA.</li>
+          <li>À noite os infectados arranham as tábuas. Se uma entrada for arrombada, conserte com 1 madeira.</li>
+        </ol>
+        <p class="nota">Na Fase Final o alho não afasta mais ninguém: eles arrombam janelas e porta e você precisa eliminar todos.</p>
+      </section>
+
+      <section id="minijogo" class="bloco">
+        <h2>Minijogo da barra</h2>
+        <p>Usado para <strong>consertar o gerador</strong> e <strong>armar a armadilha</strong>.</p>
+        <ol>
+          <li>Aperte <kbd>E</kbd> no gerador ou na armadilha.</li>
+          <li>Uma linha amarela corre pela barra. Aperte <kbd>Espaço</kbd> (ou <kbd>E</kbd>) quando ela passar pela <strong>zona verde</strong>.</li>
+          <li>São necessários <strong>3 acertos</strong>. Com 3 erros, tente de novo.</li>
+        </ol>
+        <p class="nota">Sem gerador, a sanidade cai 2 vezes mais rápido e a vitrola para. Na Fase 1 ele quebra sozinho às 23:00.</p>
+      </section>
+
+      <section id="laboratorio" class="bloco">
+        <h2>Laboratório e microscópio</h2>
+        <p>Na bancada, prepare a lâmina com sangue e alho, ajuste o microscópio peça por peça e identifique o <em>Bacillus vampiris</em>.</p>
+        <ol>
+          <li><strong>Lâmina:</strong> clique em LIMPAR (sempre primeiro).</li>
+          <li><strong>Sangue:</strong> segure PINGAR até ficar entre 20 e 55.</li>
+          <li><strong>Alho:</strong> arraste até a lâmina e segure o clique para cortar (10 a 25).</li>
+          <li><strong>Luz:</strong> entre 45 e 60. Acima de 80 a lâmina esquenta e a amostra estraga.</li>
+          <li><strong>Íris e condensador:</strong> ajuste até o alvo para dar contraste e tirar o halo.</li>
+          <li><strong>Objetiva:</strong> escolha a lente 1/12 (imersão em óleo) e pingue de 1 a 3 gotas de óleo.</li>
+          <li><strong>Poeira:</strong> clique em SOPRAR. <strong>Foco:</strong> gire até os bastões ficarem nítidos.</li>
+          <li>Clique em <strong>IDENTIFICAR</strong>.</li>
+        </ol>
+        <p class="nota">No Tutorial 2 o microscópio é guiado, uma linha por vez. Nas outras fases é modo desafio: ordem livre e erros podem estragar a amostra. Cada análise certa dá pontos de pesquisa.</p>
+      </section>
+
+      <section id="habilidades" class="bloco">
+        <h2>Habilidades e como evoluir</h2>
+        <p>Abra a <strong>Mochila</strong> (<kbd>I</kbd>) na aba <strong>Habilidades</strong>. Para evoluir:</p>
+        <ul>
+          <li><strong>Tomos:</strong> pegue os livros no chão (agachado, para não acordar ninguém) e aprenda a habilidade do tomo.</li>
+          <li><strong>Pontos de pesquisa:</strong> analise sangue no microscópio e gaste os pontos nos ramos Amostras e Pesquisa.</li>
+        </ul>
+        <table>
+          <thead><tr><th>Ramo</th><th>Habilidade</th><th>Efeito</th></tr></thead>
+          <tbody>
+            <tr><td>Amostras</td><td>Seringa Rápida (1 pt)</td><td>Coleta com seringa em 1 s</td></tr>
+            <tr><td>Amostras</td><td>Armadilha Reforçada (2 pts)</td><td>O preso demora o dobro para fugir</td></tr>
+            <tr><td>Amostras</td><td>Coleta Dupla (3 pts)</td><td>Cada coleta rende 2 amostras</td></tr>
+            <tr><td>Tomos</td><td>Anatomia</td><td>Soco atordoa mais; estaca mata na hora</td></tr>
+            <tr><td>Tomos</td><td>Fisiologia</td><td>Stamina recupera 50% mais rápido</td></tr>
+            <tr><td>Tomos</td><td>Bacteriologia</td><td>Microscópio mais tolerante</td></tr>
+            <tr><td>Pesquisa</td><td>Mente Firme (1 pt)</td><td>Sanidade cai 30% mais devagar</td></tr>
+            <tr><td>Pesquisa</td><td>Foco Preciso (2 pts)</td><td>Zona verde maior; mostra o ponto de foco</td></tr>
+            <tr><td>Pesquisa</td><td>Comparar Sangue</td><td>Compara sangue antigo e novo (precisa dos 3 tomos)</td></tr>
+          </tbody>
+        </table>
+        <h3>Árvore de Bacteriologia</h3>
+        <p>Depois de aprender todas as habilidades, abre a aba <strong>Bacteriologia</strong>. Cada nó tem até 3 níveis e explica uma fraqueza dos infectados: <em>Bacillus vampiris</em>, Esporos, Flagelos, Alicina (alho), Oxigênio (estaca), Luz do Sol e, no fim, o Soro Experimental. Na Fase 3 ela evolui com sangue coletado.</p>
+      </section>
+
+      <section id="fases" class="bloco">
+        <h2>Seleção de fases</h2>
+        <p>Na tela inicial, clique em <strong>Iniciar</strong>. Clique numa carta para escolher e clique de novo (ou em JOGAR). Só o Tutorial 1 começa liberado: cada fase concluída libera a próxima.</p>
+        <ol class="lista-fases">
+          <li><strong>Tutorial 1 — A Rotina da Casa:</strong> 20 missões para aprender a andar, interagir, vedar janelas, consertar o gerador e dormir.</li>
+          <li><strong>Tutorial 2 — O Chamado à Razão:</strong> armadilha, tomo, captura de um infectado e o microscópio.</li>
+          <li><strong>Fase 1 — Rua Cimarron, Noite de Cerco:</strong> prepare a casa e sobreviva à primeira noite.</li>
+          <li><strong>Fase 2 — Biblioteca Pública:</strong> furtividade para pegar os tomos e comparar o sangue.</li>
+          <li><strong>Fase 3 — Os Dias de Ruth:</strong> 3 dias explorando, completando a Bacteriologia e descobrindo quem é Ruth.</li>
+          <li><strong>Fase Final — A Última Noite:</strong> elimine todos os infectados até o amanhecer.</li>
+        </ol>
+        <p class="nota">O progresso (fases, amostras e habilidades) é salvo sozinho. “Apagar progresso” pede um segundo clique para confirmar.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>Bacillus Protocol</strong> · Projeto original e direção: Daniel Nazário Oliveira de Souza</p>
+    <p>Feito com Godot 4.7 (renderização Compatibilidade) · Inspirado em <em>Eu Sou a Lenda</em>, de Richard Matheson</p>
+  </footer>
+
+</body>
+</html>
